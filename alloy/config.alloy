@@ -1,0 +1,50 @@
+// Grafana Alloy configuration for receiving OTEL telemetry from Java services
+// and forwarding to Grafana Cloud
+
+// ============================================================================
+// OTLP Receiver - accepts traces, metrics, and logs from OTEL-instrumented apps
+// ============================================================================
+otelcol.receiver.otlp "default" {
+  grpc {
+    endpoint = "0.0.0.0:4317"
+  }
+  http {
+    endpoint = "0.0.0.0:4318"
+  }
+
+  output {
+    traces  = [otelcol.processor.batch.default.input]
+    metrics = [otelcol.processor.batch.default.input]
+    logs    = [otelcol.processor.batch.default.input]
+  }
+}
+
+// ============================================================================
+// Batch Processor - batches telemetry for efficient export
+// ============================================================================
+otelcol.processor.batch "default" {
+  timeout = "5s"
+  send_batch_size = 1024
+
+  output {
+    traces  = [otelcol.exporter.otlphttp.grafana_cloud.input]
+    metrics = [otelcol.exporter.otlphttp.grafana_cloud.input]
+    logs    = [otelcol.exporter.otlphttp.grafana_cloud.input]
+  }
+}
+
+// ============================================================================
+// OTLP HTTP Exporter - sends telemetry to Grafana Cloud
+// Configured via environment variables set in the ECS task definition
+// ============================================================================
+otelcol.auth.basic "grafana_cloud" {
+  username = env("GRAFANA_CLOUD_INSTANCE_ID")
+  password = env("GRAFANA_CLOUD_API_KEY")
+}
+
+otelcol.exporter.otlphttp "grafana_cloud" {
+  client {
+    endpoint = env("GRAFANA_CLOUD_OTLP_ENDPOINT")
+    auth     = otelcol.auth.basic.grafana_cloud.handler
+  }
+}

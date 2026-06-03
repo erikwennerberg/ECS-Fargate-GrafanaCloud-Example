@@ -1,0 +1,9 @@
+aws_region  = "eu-west-1"
+aws_profile = "your-aws-profile"
+vpc_id      = "vpc-xxxxxxxxxxxxxxxxx"
+
+# Grafana Cloud OTLP configuration
+# Get these from your Grafana Cloud portal: Connections > OpenTelemetry (OTLP)
+grafana_cloud_otlp_endpoint = "https://otlp-gateway-prod-<region>.grafana.net/otlp"
+grafana_cloud_instance_id   = "your-instance-id"
+grafana_cloud_api_key       = "glc_your-api-key"

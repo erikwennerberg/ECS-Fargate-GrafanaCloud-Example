@@ -1,0 +1,27 @@
+# Terraform
+terraform/.terraform/
+terraform/terraform.tfstate
+terraform/terraform.tfstate.backup
+terraform/terraform.tfvars
+terraform/.terraform.lock.hcl
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# Generated docs
+*.docx
+generate_guide.py
+
+# IDE
+.idea/
+.vscode/
+*.iml
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Java build artifacts
+apps/*/target/
